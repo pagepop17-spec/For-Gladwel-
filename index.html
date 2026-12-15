@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120d1e">
+<title>Christmas Village for Gladwel</title>
+<style>
+:root{--ink:#fdf1e6;--gold:#f0c46a;--rose:#ff7b9c}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#120d1e;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+body{position:fixed;inset:0;user-select:none;-webkit-user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#gl:active{cursor:grabbing}
+#veil{position:fixed;inset:0;z-index:30;background:#120d1e;pointer-events:none;animation:veilOut 2s ease .2s forwards}
+@keyframes veilOut{to{opacity:0;visibility:hidden}}
+#ttl{position:fixed;z-index:5;top:max(18px,env(safe-area-inset-top));left:12px;right:12px;text-align:center;font-style:italic;font-size:clamp(1.25rem,5vw,2rem);letter-spacing:.02em;text-shadow:0 2px 18px #000a;pointer-events:none;opacity:0;animation:fadeIn 2.4s ease 1.2s forwards}
+#hint,#toast{position:fixed;z-index:5;left:0;right:0;text-align:center;pointer-events:none;padding:0 20px;transition:opacity .5s}
+#hint{bottom:max(22px,env(safe-area-inset-bottom));font:.72rem system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f3dcc0;text-shadow:0 1px 10px #000;opacity:0;animation:fadeIn 1.6s ease 2.5s forwards}
+#hint.off{opacity:0!important;animation:none}
+#toast{bottom:max(24px,env(safe-area-inset-bottom));font-style:italic;font-size:clamp(1.05rem,4.6vw,1.5rem);color:var(--gold);text-shadow:0 2px 16px #000;opacity:0;transition:opacity .4s}
+#toast.on{opacity:1}
+.pill{position:fixed;z-index:10;right:max(14px,env(safe-area-inset-right));background:rgba(24,17,38,.78);backdrop-filter:blur(8px);border:1px solid rgba(240,196,106,.4);color:var(--ink);border-radius:999px;padding:8px 13px;font:.74rem system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 4px 18px #0006}
+.pill:active{transform:scale(.97)}
+#musicBtn{top:calc(max(16px,env(safe-area-inset-top)) + 48px)}
+#fwBtn{top:calc(max(16px,env(safe-area-inset-top)) + 90px)}
+#err{position:fixed;z-index:200;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:1rem system-ui,sans-serif;background:#120d1e}
+#err:empty{display:none}
+#progress{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:max(82px,calc(env(safe-area-inset-bottom) + 74px));color:#f7dfbd;font:.68rem system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;background:#160f25a8;border:1px solid #f0c46a35;padding:7px 12px;border-radius:30px;pointer-events:none;opacity:.82}
+@keyframes fadeIn{to{opacity:1}}
+@media (max-width:600px){#progress{bottom:max(76px,calc(env(safe-area-inset-bottom) + 68px))}}
+@media (prefers-reduced-motion:reduce){#veil,#ttl,#hint{animation-duration:.01s;animation-delay:0s}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="Interactive Christmas village"></canvas>
+<div id="ttl"></div><div id="hint"></div><div id="toast"></div><div id="progress">Gifts discovered: 0 / 8</div><div id="veil"></div><div id="err"></div>
+<button id="musicBtn" class="pill" type="button" aria-pressed="false">♪ Play Piano</button>
+<button id="fwBtn" class="pill" type="button">✦ Fireworks</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="part2.js"></script>
+<script src="part3.js"></script>
+</body>
+</html>
