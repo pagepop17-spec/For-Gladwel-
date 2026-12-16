@@ -53,7 +53,6 @@ groundGeo.computeVertexNormals();scene.add(new THREE.Mesh(groundGeo,std(0xc9d5ee
 var pool=new THREE.Mesh(new THREE.CircleGeometry(27,48).rotateX(-PI/2),new THREE.MeshBasicMaterial({map:gt,color:0xff8a3a,transparent:true,opacity:.48,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
 pool.position.y=.22;scene.add(pool);
 
-/* Lush layered tree with generous realistic pine needles all around */
 tree=new THREE.Group();scene.add(tree);
 var trunk=new THREE.Mesh(new THREE.CylinderGeometry(.5,.78,4.2,10),std(0x49301e,1));trunk.position.y=2.1;tree.add(trunk);
 var levels=10,perLevel=20,perBranch=12,branchTotal=levels*perLevel,needleTotal=branchTotal*perBranch;
@@ -98,7 +97,6 @@ var NO=46,orn=new THREE.InstancedMesh(new THREE.SphereGeometry(.34,12,10),std(0x
 for(i=0;i<NO;i++){var oy=3+rnd()*16.5,oa=rnd()*TAU,orr=radAt(oy)+.12;dummy.position.set(Math.cos(oa)*orr,oy,Math.sin(oa)*orr);dummy.scale.setScalar(.8+rnd()*.5);dummy.updateMatrix();orn.setMatrixAt(i,dummy.matrix);orn.setColorAt(i,new THREE.Color(oCols[i%4]))}
 orn.instanceMatrix.needsUpdate=true;orn.instanceColor.needsUpdate=true;tree.add(orn);
 tree.add(glow(0xff9a4a,42,.28,0,11,0,0));tree.add(glow(0xff6a30,82,.14,0,11,0,0));
-
 giftsGroup=new THREE.Group();scene.add(giftsGroup);
 var giftColors=[0x8d1736,0x1d5a3a,0xc99a3f,0x243b73,0xa61c46,0x2f6b50,0xcfd8ea,0x713c71],ribbonMat=std(0xf3c96b,.3,.65,0x382000),keepMats=[std(0xff6688,.22,.5,0x501020),std(0x39a66e,.3,.35),std(0xffd16b,.2,.7,0x68400c),std(0xb8dfff,.18,.5),std(0xffc05a,.2,.7)];
 function makeHeart(mat){var sh=new THREE.Shape();sh.moveTo(0,.35);sh.bezierCurveTo(-.9,1.1,-1.2,.1,0,-.8);sh.bezierCurveTo(1.2,.1,.9,1.1,0,.35);var g=new THREE.ExtrudeGeometry(sh,{depth:.22,bevelEnabled:true,bevelThickness:.1,bevelSize:.08,bevelSegments:3});g.center();return new THREE.Mesh(g,mat)}
@@ -112,7 +110,7 @@ function createKeepsake(idx){
   if(idx===0||idx===4||idx===5){var lp=new THREE.Mesh(new THREE.TorusGeometry(.18,.045,8,18),ribbonMat);lp.position.y=.7;grp.add(lp)}
   return grp;
 }
-for(i=0;i<8;i++){
+for(var i=0;i<8;i++){
   var ga=i/8*TAU+.25,gr=8.8+(i%3)*1.15,w=1.45+(i%2)*.45,bh=1.15+(i%3)*.25,lh=.24,gift=new THREE.Group(),boxMat=std(giftColors[i],.42,.12,0x100509);
   var bx=new THREE.Mesh(new THREE.BoxGeometry(w,bh,w),boxMat);bx.position.y=bh/2;gift.add(bx);
   var r1=new THREE.Mesh(new THREE.BoxGeometry(w*.16,bh+.03,w+.04),ribbonMat);r1.position.y=bh/2;gift.add(r1);
@@ -163,9 +161,9 @@ function makeCabin(ang,rad,w,d,h,idx){
   var pk={t:"cabin",i:idx};g.traverse(function(o){o.userData.pick=pk});
   scene.add(g);cabinGroups.push(g);
 }
-for(i=0;i<8;i++)makeCabin(i/8*TAU+.35+rnd()*.2,33+rnd()*12,5.6+rnd()*2.4,5+rnd()*2,3.6+rnd()*.9,i);
+for(var i=0;i<8;i++)makeCabin(i/8*TAU+.35+rnd()*.2,33+rnd()*12,5.6+rnd()*2.4,5+rnd()*2,3.6+rnd()*.9,i);
 var metalMat=std(0x1a1a24,.65,.55),glassMat=new THREE.MeshStandardMaterial({color:0xffd58a,emissive:0xffa52f,emissiveIntensity:1.1,transparent:true,opacity:.9});
-for(i=0;i<10;i++){
+for(var i=0;i<10;i++){
   var la=i/10*TAU+.15,lx=Math.cos(la)*17.5,lz=Math.sin(la)*17.5,ln=new THREE.Group();
   var pole=new THREE.Mesh(new THREE.CylinderGeometry(.1,.14,3.2,8),metalMat);pole.position.y=1.6;ln.add(pole);
   var head=new THREE.Mesh(new THREE.SphereGeometry(.28,10,8),glassMat);head.position.y=3.3;ln.add(head);
@@ -175,5 +173,61 @@ for(i=0;i<10;i++){
   var pk={t:"lantern",i:i};ln.traverse(function(o){o.userData.pick=pk});
   scene.add(ln);lanternGroups.push(ln);
 }
-var forestPos=[];
-for(i=0;i<700&&forestPos.length<(mob?115:175);i++){var fa=rnd()*TAU,fr=24+Math.pow(rnd(),.8)*90,fx=Math.cos(fa)*fr,fz=Math.sin(fa)*fr,ok=true;for(j=0;j<cabinPos.length;j++)if(Math.hypot(fx-cabinPos[j][0],fz-cabinPos[j][1])<9){ok=false;break
+var forestPos=[],j;
+for(var i=0;i<700&&forestPos.length<(mob?115:175);i++){var fa=rnd()*TAU,fr=24+Math.pow(rnd(),.8)*90,fx=Math.cos(fa)*fr,fz=Math.sin(fa)*fr,ok=true;for(j=0;j<cabinPos.length;j++)if(Math.hypot(fx-cabinPos[j][0],fz-cabinPos[j][1])<9){ok=false;break}if(ok)forestPos.push([fx,fz,1.8+rnd()*3.2])}
+var fGeo=new THREE.ConeGeometry(1,1,8),fCols=[0x133d2f,0x18483a,0xcfdcf0];
+for(j=0;j<3;j++){
+  var fm=new THREE.InstancedMesh(fGeo,std(fCols[j],.92,0,j===2?0x10151f:0x030c08),forestPos.length);
+  for(var i=0;i<forestPos.length;i++){var f=forestPos[i],sc=f[2];dummy.position.set(f[0],gh(f[0],f[1])+sc*(.7+.8*j),f[1]);dummy.scale.set(sc*(1.25-.3*j),sc*1.35,sc*(1.25-.3*j));dummy.rotation.set(0,i,0);dummy.updateMatrix();fm.setMatrixAt(i,dummy.matrix);fm.setColorAt(i,new THREE.Color(fCols[j]).multiplyScalar(.85+rnd()*.3))}
+  fm.instanceMatrix.needsUpdate=true;fm.instanceColor.needsUpdate=true;scene.add(fm);
+}
+dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
+NS=mob?650:1100;snowPos=new Float32Array(NS*3);snowSpd=new Float32Array(NS);snowPh=new Float32Array(NS);
+for(var i=0;i<NS;i++){snowPos[i*3]=(rnd()-.5)*120;snowPos[i*3+1]=rnd()*48;snowPos[i*3+2]=(rnd()-.5)*120;snowSpd[i]=1+rnd()*2.2;snowPh[i]=rnd()*TAU}
+snowGeo=new THREE.BufferGeometry();snowGeo.setAttribute("position",new THREE.BufferAttribute(snowPos,3));
+scene.add(new THREE.Points(snowGeo,new THREE.PointsMaterial({map:gt,size:mob?.85:1.05,transparent:true,opacity:.85,depthWrite:false})));
+NE=mob?75:120;embPos=new Float32Array(NE*3);embSpd=new Float32Array(NE);
+resetEmber=function(k){var a=rnd()*TAU,r=2+rnd()*16;embPos[k*3]=Math.cos(a)*r;embPos[k*3+1]=rnd()*3;embPos[k*3+2]=Math.sin(a)*r;embSpd[k]=.6+rnd()*1.2};
+for(var i=0;i<NE;i++){resetEmber(i);embPos[i*3+1]=rnd()*30}
+embGeo=new THREE.BufferGeometry();embGeo.setAttribute("position",new THREE.BufferAttribute(embPos,3));
+scene.add(new THREE.Points(embGeo,new THREE.PointsMaterial({map:gt,color:0xffa24a,size:.55,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false})));
+
+var MP=mob?700:1200,mpPos=new Float32Array(MP*3),mpVel=new Float32Array(MP*3),mpCol=new Float32Array(MP*3),mpLife=new Float32Array(MP),mpMax=new Float32Array(MP),mpSize=new Float32Array(MP),mpDrag=new Float32Array(MP),mpCur=0;
+for(var i=0;i<MP;i++)mpLife[i]=99;
+var mpGeo=new THREE.BufferGeometry();
+mpGeo.setAttribute("position",new THREE.BufferAttribute(mpPos,3));
+mpGeo.setAttribute("color",new THREE.BufferAttribute(mpCol,3));
+scene.add(new THREE.Points(mpGeo,new THREE.PointsMaterial({map:gt,vertexColors:true,size:mob?1.4:1.7,transparent:true,opacity:.92,blending:THREE.AdditiveBlending,depthWrite:false})));
+X.emit=function(x,y,z,vx,vy,vz,r,g,b,life,sz,drag){
+  var k=mpCur;mpCur=(mpCur+1)%MP;
+  mpPos[k*3]=x;mpPos[k*3+1]=y;mpPos[k*3+2]=z;
+  mpVel[k*3]=vx;mpVel[k*3+1]=vy;mpVel[k*3+2]=vz;
+  mpCol[k*3]=r;mpCol[k*3+1]=g;mpCol[k*3+2]=b;
+  mpLife[k]=0;mpMax[k]=life||1.5;mpSize[k]=sz||2;mpDrag[k]=drag||2;
+};
+var sleigh=new THREE.Group();sleigh.visible=false;
+var sled=new THREE.Mesh(new THREE.BoxGeometry(2.6,1.1,1.4),std(0x9e1b32,.35,.4));sled.position.y=.6;sleigh.add(sled);
+sleigh.add(glow(0xffd27d,5,.85,0,1.2,0,0));scene.add(sleigh);
+var slActive=false,slT=0,slYaw=0;
+X.launchSleigh=function(y){slActive=true;slT=0;slYaw=y;sleigh.visible=true;X.onSleigh()};
+X.step=function(dt,t){
+  var q,any=false;
+  for(q=0;q<MP;q++){
+    if(mpLife[q]<mpMax[q]){
+      any=true;mpLife[q]+=dt;
+      var d=Math.exp(-mpDrag[q]*dt);
+      mpVel[q*3]*=d;mpVel[q*3+1]=mpVel[q*3+1]*d-3.2*dt;mpVel[q*3+2]*=d;
+      mpPos[q*3]+=mpVel[q*3]*dt;mpPos[q*3+1]+=mpVel[q*3+1]*dt;mpPos[q*3+2]+=mpVel[q*3+2]*dt;
+      if(mpLife[q]>=mpMax[q])mpPos[q*3+1]=-999;
+    }
+  }
+  if(any)mpGeo.attributes.position.needsUpdate=true;
+  if(slActive){
+    slT+=dt;var u=(slT/6)*2-1,ang=slYaw+u*1.1,rad=44,sx2=Math.sin(ang)*rad,sz2=Math.cos(ang)*rad,sy2=22+Math.cos(u*PI*.5)*6;
+    sleigh.position.set(sx2,sy2,sz2);sleigh.rotation.y=ang+PI/2;sleigh.rotation.z=Math.sin(t*4)*.06;
+    X.emit(sx2+(rnd()-.5),sy2+(rnd()-.5),sz2+(rnd()-.5),(rnd()-.5)*1.5,-1.5-rnd()*2,(rnd()-.5)*1.5,1,.85,.45,.9,2.2,2);
+    if(slT>=6){slActive=false;sleigh.visible=false}
+  }
+};
+})();
+  
